@@ -9,5 +9,8 @@ The version jumps from v1.x to v14 to align with the codebar package fleet. The 
 ### Breaking
 - PHP 8.5 and Laravel 13 are required; older versions are no longer supported (PHP 8.4 is dropped).
 
+### Added
+- PHP 8.6 and later are supported (`require.php` `^8.5`).
+
 ### Dependencies
 - No dependency changes this month: `composer update -W` on PHP 8.5 found nothing to update.
