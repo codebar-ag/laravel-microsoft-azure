@@ -14,7 +14,7 @@ jobs:
       max-parallel: 1
       matrix:
         os: [ ubuntu-latest ]
-        php: [ 8.4, 8.5 ]
+        php: [ 8.5 ]
         laravel: [ 13.* ]
         stability: [ prefer-lowest, prefer-stable ]
 
@@ -54,7 +54,7 @@ jobs:
         run: composer test
 
       - name: Enforce 100% unit test coverage
-        if: matrix.php == '8.4' && matrix.stability == 'prefer-stable'
+        if: matrix.php == '8.5' && matrix.stability == 'prefer-stable'
         run: composer test:coverage
 
   integration:
@@ -70,7 +70,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@2.40.0
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo
           coverage: none
 
