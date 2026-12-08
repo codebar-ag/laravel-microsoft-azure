@@ -9,7 +9,18 @@
 
 No older PHP or Laravel versions are supported — `composer.json` pins `"php": "8.5.*"` and `illuminate/contracts`/`illuminate/support` to `^13.0` only, and the CI matrix (`.github/workflows/run-tests.yml`) only tests PHP 8.5 against Laravel 13.
 
-The package is pre-1.0 (`minimum-stability: dev`, currently `v0.4.x`) — expect breaking changes between minor versions until a `v1.0.0` is tagged.
+Requirements per release line:
+
+| Package | PHP | Laravel |
+|---|---|---|
+| v14.x | `8.5.*` | `^13.0` |
+| v0.x – v1.x | `8.4.*` \| `8.5.*` | `^13.0` |
+
+### Upgrading to v14
+
+v14.0.0 changes only the requirements: PHP 8.5 and Laravel 13 (PHP 8.4 is dropped). The public API is unchanged.
+The version jumps from v1.x to v14 to align with the codebar package fleet; upgrade with
+`composer require codebar-ag/laravel-microsoft-azure:^14.0`.
 
 ## Install
 
