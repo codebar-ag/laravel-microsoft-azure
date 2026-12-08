@@ -13,12 +13,12 @@ One `Azure` facade with fluent, typed Resource gateways over 13 Azure/Microsoft 
 
 ## Requirements
 
-| | Supported |
-|---|---|
-| PHP | `8.5.*` |
-| Laravel | `^13.0` |
+| Package | PHP | Laravel |
+|---|---|---|
+| v14.x | `8.5.*` | `^13.0` |
+| v0.x – v1.x | `8.4.*` \| `8.5.*` | `^13.0` |
 
-No legacy PHP or Laravel support. Details: [docs/installation.md](docs/installation.md).
+No legacy PHP or Laravel support. Details and the upgrade note: [docs/installation.md](docs/installation.md).
 
 ## Install
 
