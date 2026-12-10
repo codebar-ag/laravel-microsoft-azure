@@ -19,6 +19,9 @@ final class MetricsResource extends Resource
     }
 
     /**
+     * Pass an OData `$filter` such as `ModelDeploymentName eq '*'` to split each metric into one
+     * series per dimension value; read them from `MetricResultData::$series`.
+     *
      * @param  list<string>  $metricNames
      * @return Collection<int, MetricResultData>
      */
@@ -27,6 +30,7 @@ final class MetricsResource extends Resource
         string $timespan,
         ?string $interval = null,
         string $aggregation = 'Total',
+        ?string $filter = null,
     ): Collection {
         $response = $this->sendArm(new GetMetrics(
             $this->resourceId,
@@ -34,6 +38,7 @@ final class MetricsResource extends Resource
             $timespan,
             $interval,
             $aggregation,
+            $filter,
         ));
 
         return $this->mapList($response, 'value', fn (array $item) => MetricResultData::fromAzure($item));

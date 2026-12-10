@@ -299,7 +299,7 @@ See also: [inventory parity](inventory-parity.md) for endpoint coverage status.
 | `CodebarAg\MicrosoftAzure\Data\Arm\LogicWorkflowTriggerData` | `id`, `name`, `state`, `provisioningState`, `status`, `lastExecutionTime`, `nextExecutionTime` |
 | `CodebarAg\MicrosoftAzure\Data\Arm\LogicWorkflowTriggerHistoryData` | `id`, `name`, `status`, `code`, `startTime`, `endTime`, `fired`, `runName` |
 | `CodebarAg\MicrosoftAzure\Data\Arm\LogicWorkflowVersionData` | `id`, `name`, `state`, `createdTime`, `changedTime`, `definition` |
-| `CodebarAg\MicrosoftAzure\Data\Arm\MetricResultData` | `name`, `unit`, `points` |
+| `CodebarAg\MicrosoftAzure\Data\Arm\MetricResultData` | `name`, `unit`, `points`, `series` |
 | `CodebarAg\MicrosoftAzure\Data\Arm\ModelDeploymentData` | `id`, `name`, `modelFormat`, `modelName`, `modelVersion`, `skuName`, `skuCapacity`, `provisioningState` |
 | `CodebarAg\MicrosoftAzure\Data\Arm\PostgresConfigurationData` | `id`, `name`, `value`, `defaultValue`, `dataType`, `allowedValues`, `source`, `isDynamicConfig`, `isReadOnly` |
 | `CodebarAg\MicrosoftAzure\Data\Arm\PostgresDatabaseData` | `id`, `name`, `charset`, `collation` |
@@ -779,4 +779,4 @@ Write operations accept typed payload DTOs (`toAzureBody()` or `toFormBody()` fo
 | `WorkflowRuntimeResource` | `run()` | `CodebarAg\MicrosoftAzure\Requests\FunctionRuntime\RunWorkflow` | `array` |
 | `WorkflowRuntimeResource` | `status()` | `CodebarAg\MicrosoftAzure\Requests\FunctionRuntime\GetWorkflowStatus` | `array` |
 
-Generated at: 2026-08-09T23:18:16+00:00
+Generated at: 2026-12-10T14:16:02+00:00
