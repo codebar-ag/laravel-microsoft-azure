@@ -19,6 +19,7 @@ final class GetMetrics extends Request
         public readonly string $timespan,
         public readonly ?string $interval = null,
         public readonly string $aggregation = 'Total',
+        public readonly ?string $filter = null,
     ) {}
 
     public function resolveEndpoint(): string
@@ -37,6 +38,10 @@ final class GetMetrics extends Request
 
         if ($this->interval !== null) {
             $query['interval'] = $this->interval;
+        }
+
+        if ($this->filter !== null) {
+            $query['$filter'] = $this->filter;
         }
 
         return $query;

@@ -45,6 +45,23 @@ Azure::instance()->metrics($resourceId)->get(
 Azure::instance()->metrics($resourceId)->definitions();
 ```
 
+Split a metric by a dimension with an OData `filter`. Each `MetricResultData` then carries one entry per
+dimension value in `$series` (`dimensions` + `points`); `$points` stays the first series.
+
+```php
+$tokens = Azure::instance()->metrics($foundryAccountId)->get(
+    metricNames: ['ProcessedPromptTokens', 'GeneratedTokens'],
+    timespan: '2026-12-01T00:00:00Z/2026-12-10T00:00:00Z',
+    interval: 'P1D',
+    filter: "ModelDeploymentName eq '*'",
+);
+
+foreach ($tokens->first()->series as $series) {
+    $deployment = $series['dimensions']['modeldeploymentname'] ?? null;
+    $total = MetricResultData::sumPoints($series['points']);
+}
+```
+
 ## Cost Management & Consumption
 
 ```php

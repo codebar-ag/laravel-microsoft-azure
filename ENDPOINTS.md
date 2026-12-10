@@ -516,7 +516,7 @@ read surfaces for billing and metrics. All ARM-scoped (`management.azure.com`).
 | User-assigned managed identity | `managedIdentities($sub, $rg)->identity($name)` → `get / createOrUpdate / delete` |
 | Cost Management (actual spend) | `costManagement($scope)->query($from, $to, $grouping)` |
 | Consumption usage details | `consumption($scope)->usageDetails($filter)` *(paginated)* |
-| Azure Monitor metrics | `metrics($resourceId)->get($names, $timespan, $interval, $aggregation)` / `definitions()` |
+| Azure Monitor metrics | `metrics($resourceId)->get($names, $timespan, $interval, $aggregation, $filter)` / `definitions()` |
 
 Long-running operations: `deployments($sub, $rg)->await($name)` and
 `subscriptionAliases()->await($name)` poll provisioning state until terminal
